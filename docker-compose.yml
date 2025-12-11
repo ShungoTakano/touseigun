@@ -1,0 +1,55 @@
+services:
+  # Nginx (Webサーバー)
+  nginx:
+    build:
+      context: .
+      dockerfile: ./docker/nginx/Dockerfile
+    container_name: web_nginx
+    ports:
+      - "8081:80" # ブラウザからは http://localhost:8080 でアクセス
+   # volumes:
+   #  - ./src:/var/www/html:ro,cached # Laravelのソースコードをマウント
+   #  - vendor_data:/var/www/html/vendor:ro
+   #  - storage_app_data:/var/www/html/storage/app:ro
+    depends_on:
+      - php
+
+  # PHP (Laravel)
+  php:
+    build:
+      context: .
+      dockerfile: ./docker/php/Dockerfile
+    container_name: web_php
+    #volumes:
+    # - ./src:/var/www/html:cached
+    # - vendor_data:/var/www/html/vendor
+    # - storage_logs_data:/var/www/html/storage/logs
+    # - storage_framework_data:/var/www/html/storage/framework
+    # - cache_data:/var/www/html/bootstrap/cache
+    # - storage_app_data:/var/www/html/storage/app
+    # - laravel_code:/var/www/html
+    depends_on:
+      - mysql
+
+  # MySQL (データベース)
+  mysql:
+    image: mysql:8.0
+    container_name: web_mysql
+    ports:
+      - "33066:3306" # ホスト側からは 33066 ポートで接続
+    environment:
+      MYSQL_DATABASE: laravel_db
+      MYSQL_USER: user
+      MYSQL_PASSWORD: password
+      MYSQL_ROOT_PASSWORD: root_password
+    volumes:
+      - mysql_data:/var/lib/mysql # データを永続化
+
+volumes:
+  mysql_data:
+  #vendor_data:
+  #storage_logs_data:
+  #storage_framework_data:
+  #cache_data:
+  #storage_app_data:
+  #laravel_code:

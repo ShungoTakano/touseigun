@@ -1,0 +1,12 @@
+# Laravel dependencies
+src/vendor/
+src/node_modules/
+
+# Laravel storage files
+src/bootstrap/cache/
+
+# Ignore VCS and OS files
+.git/
+.gitignore
+.DS_Store
+
